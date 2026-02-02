@@ -1,70 +1,70 @@
-# API de Gestão Operacional Interna
+# Internal Operational Management API
 
-Uma API FastAPI profissional e escalável para gestão operacional interna de empresas, com foco em controlo de acessos, auditoria e rastreabilidade.
+A professional and scalable FastAPI for internal operational management of companies, focusing on access control, auditing, and traceability.
 
-## 📋 Descrição Funcional
+## 📋 Functional Description
 
-Esta API é um backoffice interno de gestão operacional para empresas, com foco em controlo de acessos, auditoria e rastreabilidade. O seu propósito principal é permitir gerir utilizadores internos, recursos técnicos (como sistemas, serviços, servidores ou aplicações), e as permissões de acesso entre utilizadores e recursos, garantindo que todas as ações relevantes ficam registadas de forma auditável.
+This API is an internal operational management backoffice for companies, focusing on access control, auditing, and traceability. Its main purpose is to allow management of internal users, technical resources (such as systems, services, servers, or applications), and access permissions between users and resources, ensuring that all relevant actions are recorded in an auditable manner.
 
-### Funcionalidades Principais
+### Key Features
 
-- **Gestão de Utilizadores**: Criar, atualizar, listar e remover utilizadores internos
-- **Gestão de Recursos**: Gerir sistemas, serviços, servidores e aplicações
-- **Controlo de Acessos**: Conceder e revogar acessos de forma explícita e controlada
-- **Auditoria Completa**: Registo detalhado de todas as ações para efeitos de auditoria interna
-- **Rate Limiting**: Proteção contra abuso com limites configuráveis
-- **Logging Estruturado**: Logs consistentes para integração com sistemas externos
+- **User Management**: Create, update, list, and remove internal users
+- **Resource Management**: Manage systems, services, servers, and applications
+- **Access Control**: Grant and revoke access in an explicit and controlled manner
+- **Complete Auditing**: Detailed logging of all actions for internal auditing purposes
+- **Rate Limiting**: Protection against abuse with configurable limits
+- **Structured Logging**: Consistent logs for integration with external systems
 
-## 🏗️ Estrutura do Projeto
+## 🏗️ Project Structure
 
 ```
-gestordeativosapi/
+assetmanagerapi/
 ├── app/
 │   ├── api/
 │   │   └── v1/
-│   │       ├── __init__.py          # Agregador de rotas v1
-│   │       ├── users.py             # Rotas de gestão de utilizadores
-│   │       ├── resources.py         # Rotas de gestão de recursos
-│   │       ├── accesses.py          # Rotas de gestão de acessos
-│   │       └── audit.py             # Rotas de auditoria
+│   │       ├── __init__.py          # v1 routes aggregator
+│   │       ├── users.py             # User management routes
+│   │       ├── resources.py         # Resource management routes
+│   │       ├── accesses.py          # Access management routes
+│   │       └── audit.py             # Audit routes
 │   ├── core/
-│   │   ├── config.py                # Configuração com Pydantic
-│   │   ├── logging.py               # Sistema de logging estruturado
-│   │   └── security.py              # Autenticação API Key Bearer
+│   │   ├── config.py                # Configuration with Pydantic
+│   │   ├── logging.py               # Structured logging system
+│   │   └── security.py              # API Key Bearer authentication
 │   ├── middleware/
-│   │   └── rate_limit.py            # Middleware de rate limiting
+│   │   └── rate_limit.py            # Rate limiting middleware
 │   ├── models/
-│   │   ├── base.py                  # Modelos base e enums
-│   │   ├── user.py                  # Modelos de utilizador
-│   │   ├── resource.py              # Modelos de recurso
-│   │   ├── access.py                # Modelos de acesso
-│   │   └── audit.py                 # Modelos de auditoria
+│   │   ├── base.py                  # Base models and enums
+│   │   ├── user.py                  # User models
+│   │   ├── resource.py              # Resource models
+│   │   ├── access.py                # Access models
+│   │   └── audit.py                 # Audit models
 │   ├── services/
-│   │   ├── database.py              # Camada de dados (in-memory)
-│   │   ├── user_service.py          # Lógica de negócio de utilizadores
-│   │   ├── resource_service.py      # Lógica de negócio de recursos
-│   │   ├── access_service.py        # Lógica de negócio de acessos
-│   │   └── audit_service.py         # Lógica de negócio de auditoria
-│   ├── utils/                       # Utilitários (futuro)
-│   └── main.py                      # Ponto de entrada da aplicação
-├── tests/                           # Testes (futuro)
-├── requirements.txt                 # Dependências Python
-├── Dockerfile                       # Configuração Docker
-├── docker-compose.yml               # Orquestração Docker
-├── .env.example                     # Exemplo de configuração
-└── README.md                        # Documentação
+│   │   ├── database.py              # Data layer (in-memory)
+│   │   ├── user_service.py          # User business logic
+│   │   ├── resource_service.py      # Resource business logic
+│   │   ├── access_service.py        # Access business logic
+│   │   └── audit_service.py         # Audit business logic
+│   ├── utils/                       # Utilities (future)
+│   └── main.py                      # Application entry point
+├── tests/                           # Tests (future)
+├── requirements.txt                 # Python dependencies
+├── Dockerfile                       # Docker configuration
+├── docker-compose.yml               # Docker orchestration
+├── .env.example                     # Configuration example
+└── README.md                        # Documentation
 ```
 
-## ⚙️ Configuração do Ambiente
+## ⚙️ Environment Setup
 
-### 1. Clonar o Repositório
+### 1. Clone Repository
 
 ```bash
-git clone <repositorio>
-cd gestordeativosapi
+git clone <repository>
+cd assetmanagerapi
 ```
 
-### 2. Criar Ambiente Virtual
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
@@ -76,25 +76,25 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 3. Instalar Dependências
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configurar Variáveis de Ambiente
+### 4. Configure Environment Variables
 
-Copie o ficheiro `.env.example` para `.env` e configure as variáveis:
+Copy the `.env.example` file to `.env` and configure the variables:
 
 ```bash
 cp .env.example .env
 ```
 
-Edite o ficheiro `.env` com as suas configurações específicas.
+Edit the `.env` file with your specific configurations.
 
-## 🚀 Como Arrancar a Aplicação
+## 🚀 How to Run the Application
 
-### Localmente
+### Locally
 
 ```bash
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
@@ -103,40 +103,40 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ### Via Docker
 
 ```bash
-# Construir e arrancar com docker-compose
+# Build and run with docker-compose
 docker-compose up --build
 
-# Ou apenas arrancar se já construído
+# Or just run if already built
 docker-compose up
 ```
 
-### Verificar Funcionamento
+### Verify Operation
 
-A API estará disponível em:
+The API will be available at:
 - **API**: `http://localhost:8000`
-- **Documentação Swagger**: `http://localhost:8000/docs`
-- **Documentação ReDoc**: `http://localhost:8000/redoc`
+- **Swagger Documentation**: `http://localhost:8000/docs`
+- **ReDoc Documentation**: `http://localhost:8000/redoc`
 - **Health Check**: `http://localhost:8000/health`
 
-## 🔐 Sistema de Autenticação
+## 🔐 Authentication System
 
 ### API Key Bearer
 
-A API utiliza autenticação por API Key com esquema Bearer. No entanto, para melhor experiência de utilização, o sistema aceita ambos os formatos:
+The API uses API Key authentication with Bearer scheme. However, for better user experience, the system accepts both formats:
 
-1. **Formato Padrão Bearer**: `Authorization: Bearer sua-api-key`
-2. **Formato Simplificado**: `Authorization: sua-api-key`
+1. **Standard Bearer Format**: `Authorization: Bearer your-api-key`
+2. **Simplified Format**: `Authorization: your-api-key`
 
-### Como Usar no Swagger
+### How to Use in Swagger
 
-1. Clique no botão **"Authorize"** no topo da documentação Swagger
-2. No campo de texto, insira apenas a sua API key (sem "Bearer ")
-3. Clique em **"Authorize"**
-4. O sistema adicionará automaticamente o prefixo "Bearer " quando necessário
+1. Click the **"Authorize"** button at the top of the Swagger documentation
+2. In the text field, enter only your API key (without "Bearer ")
+3. Click **"Authorize"**
+4. The system will automatically add the "Bearer " prefix when needed
 
-### Configuração das API Keys
+### API Keys Configuration
 
-No ficheiro `.env`, configure as chaves válidas:
+In the `.env` file, configure the valid keys:
 
 ```env
 API_KEYS=key1,key2,key3
@@ -145,62 +145,62 @@ API_KEY_NAME=X-API-Key
 
 ## 🚦 Rate Limiting
 
-O sistema inclui rate limiting configurável através de variáveis de ambiente:
+The system includes configurable rate limiting through environment variables:
 
 ```env
-RATE_LIMIT_REQUESTS=100    # Número máximo de requisições
-RATE_LIMIT_WINDOW=60       # Janela temporal em segundos
+RATE_LIMIT_REQUESTS=100    # Maximum number of requests
+RATE_LIMIT_WINDOW=60       # Time window in seconds
 ```
 
-### Headers de Rate Limit
+### Rate Limit Headers
 
-Cada resposta inclui headers informativos:
-- `X-RateLimit-Limit`: Limite de requisições
-- `X-RateLimit-Window`: Janela temporal
-- `X-RateLimit-Reset`: Tempo até reset do limite
-- `Retry-After`: Tempo de espera (quando limitado)
+Each response includes informative headers:
+- `X-RateLimit-Limit`: Request limit
+- `X-RateLimit-Window`: Time window
+- `X-RateLimit-Reset`: Time until limit reset
+- `Retry-After`: Wait time (when limited)
 
-## 📊 Versionamento da API
+## 📊 API Versioning
 
-A API suporta versionamento configurável através do ficheiro `.env`:
+The API supports configurable versioning through the `.env` file:
 
 ```env
 API_VERSION=v1
 ```
 
-As rotas seguem o padrão: `/api/{version}/endpoint`
+Routes follow the pattern: `/api/{version}/endpoint`
 
-Exemplo: `/api/v1/users`
+Example: `/api/v1/users`
 
-### Benefícios do Versionamento
+### Versioning Benefits
 
-- Coexistência de múltiplas versões
-- Migração gradual entre versões
-- Manutenção de backward compatibility
-- Documentação separada por versão
+- Coexistence of multiple versions
+- Gradual migration between versions
+- Maintenance of backward compatibility
+- Separate documentation per version
 
-## 🌐 Configuração CORS
+## 🌐 CORS Configuration
 
-O CORS é configurável através de variáveis de ambiente:
+CORS is configurable through environment variables:
 
 ```env
-CORS_ORIGINS=http://localhost:3000,https://seu-dominio.com
+CORS_ORIGINS=http://localhost:3000,https://your-domain.com
 CORS_METHODS=GET,POST,PUT,DELETE
 CORS_HEADERS=Content-Type,Authorization
 ```
 
-## 📝 Logging Estruturado
+## 📝 Structured Logging
 
-O sistema utiliza logging estruturado configurável:
+The system uses configurable structured logging:
 
 ```env
 LOG_LEVEL=INFO          # DEBUG, INFO, WARNING, ERROR, CRITICAL
-LOG_FORMAT=json         # json ou text
+LOG_FORMAT=json         # json or text
 ```
 
-### Formatos de Log
+### Log Formats
 
-**JSON Format** (recomendado para produção):
+**JSON Format** (recommended for production):
 ```json
 {
   "timestamp": "2025-01-02T10:30:00Z",
@@ -214,149 +214,149 @@ LOG_FORMAT=json         # json ou text
 }
 ```
 
-**Text Format** (útil para desenvolvimento):
+**Text Format** (useful for development):
 ```
 [2025-01-02T10:30:00Z] INFO app.services.user_service:create_user:45 - User created successfully
 ```
 
-## 🔧 Configuração da Porta
+## 🔧 Port Configuration
 
-A porta da API é configurável através do ficheiro `.env`:
+The API port is configurable through the `.env` file:
 
 ```env
 API_PORT=8000
 ```
 
-### Porta no Docker
+### Port in Docker
 
-No `docker-compose.yml`, a porta também é configurável:
+In `docker-compose.yml`, the port is also configurable:
 
 ```yaml
 ports:
   - "${API_PORT:-8000}:${API_PORT:-8000}"
 ```
 
-## 📚 Exemplos de Utilização
+## 📚 Usage Examples
 
-### Criar Utilizador
+### Create User
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/users/" \
-  -H "Authorization: sua-api-key" \
+  -H "Authorization: your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
     "username": "joao.silva",
-    "email": "joao.silva@empresa.com",
+    "email": "joao.silva@company.com",
     "full_name": "João Silva",
-    "department": "TI",
-    "role": "Administrador",
+    "department": "IT",
+    "role": "Administrator",
     "is_active": true
   }'
 ```
 
-### Criar Recurso
+### Create Resource
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/resources/" \
-  -H "Authorization: sua-api-key" \
+  -H "Authorization: your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Servidor Web Principal",
-    "description": "Servidor principal de aplicações web",
+    "name": "Main Web Server",
+    "description": "Main web applications server",
     "resource_type": "SERVER",
     "location": "Data Center 1",
-    "owner": "equipe.infra@empresa.com",
+    "owner": "infra.team@company.com",
     "is_active": true
   }'
 ```
 
-### Conceder Acesso
+### Grant Access
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/accesses/" \
-  -H "Authorization: sua-api-key" \
+  -H "Authorization: your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
     "user_id": "user-id-here",
     "resource_id": "resource-id-here",
     "access_level": "ADMIN",
-    "reason": "Acesso administrativo necessário",
+    "reason": "Administrative access required",
     "expires_at": "2025-12-31T23:59:59Z"
   }'
 ```
 
-### Consultar Auditoria
+### Query Audit
 
 ```bash
 curl -X GET "http://localhost:8000/api/v1/audit/?user_id=user-id-here&page=1&size=10" \
-  -H "Authorization: sua-api-key"
+  -H "Authorization: your-api-key"
 ```
 
-## 🧪 Testes
+## 🧪 Testing
 
-Para executar os testes (quando implementados):
+To run tests (when implemented):
 
 ```bash
-# Executar todos os testes
+# Run all tests
 pytest
 
-# Executar com coverage
+# Run with coverage
 pytest --cov=app
 
-# Executar testes específicos
+# Run specific tests
 pytest tests/test_users.py
 ```
 
-## 🚀 Deploy em Produção
+## 🚀 Production Deployment
 
-### Considerações de Segurança
+### Security Considerations
 
-1. **Variáveis de Ambiente**: Nunca exponha `.env` em produção
-2. **API Keys**: Use chaves fortes e únicas
-3. **HTTPS**: Sempre use HTTPS em produção
-4. **Rate Limiting**: Configure limites apropriados
-5. **Logging**: Use formato JSON para integração com sistemas centralizados
+1. **Environment Variables**: Never expose `.env` in production
+2. **API Keys**: Use strong and unique keys
+3. **HTTPS**: Always use HTTPS in production
+4. **Rate Limiting**: Configure appropriate limits
+5. **Logging**: Use JSON format for integration with centralized systems
 
 ### Performance
 
-1. **Database**: Considere PostgreSQL ou MySQL para produção
-2. **Redis**: Use Redis para rate limiting distribuído
-3. **Load Balancer**: Configure load balancing para alta disponibilidade
-4. **Monitoring**: Integre com sistemas de monitorização
+1. **Database**: Consider PostgreSQL or MySQL for production
+2. **Redis**: Use Redis for distributed rate limiting
+3. **Load Balancer**: Configure load balancing for high availability
+4. **Monitoring**: Integrate with monitoring systems
 
 ### Docker Production
 
 ```bash
-# Build para produção
-docker build -t gestordeativosapi:prod .
+# Build for production
+docker build -t assetmanagerapi:prod .
 
-# Run com configurações de produção
+# Run with production configurations
 docker run -d \
-  --name gestordeativosapi-prod \
+  --name assetmanagerapi-prod \
   --env-file .env.prod \
   -p 8000:8000 \
-  gestordeativosapi:prod
+  assetmanagerapi:prod
 ```
 
-## 🤝 Contribuição
+## 🤝 Contributing
 
-1. Fork o projeto
-2. Crie uma branch para a feature (`git checkout -b feature/nova-feature`)
-3. Commit as mudanças (`git commit -am 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
+1. Fork the project
+2. Create a branch for the feature (`git checkout -b feature/new-feature`)
+3. Commit the changes (`git commit -am 'Add new feature'`)
+4. Push to the branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está licenciado sob a Licença MIT - veja o ficheiro [LICENSE](LICENSE) para detalhes.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Suporte
+## 🆘 Support
 
-Para suporte ou dúvidas:
-- Abra uma issue no GitHub
-- Contacte a equipa de desenvolvimento
-- Consulte a documentação em `/docs`
+For support or questions:
+- Open an issue on GitHub
+- Contact the development team
+- Consult the documentation at `/docs`
 
 ---
 
-**Nota**: Esta API foi desenhada para uso interno e não deve ser exposta publicamente sem as devidas medidas de segurança.
+**Note**: This API was designed for internal use and should not be exposed publicly without proper security measures.
